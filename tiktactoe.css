@@ -1,0 +1,140 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #83a4d4, #b6fbff);
+  text-align: center;
+  color: #7c5a5a;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+h1 {
+  margin-top: 2rem;
+  font-size: 3rem;
+  color: #222;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+  height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.game {
+  height: 60vmin;
+  width: 60vmin;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5vmin;
+}
+
+.box {
+  height: 18vmin;
+  width: 18vmin;
+  border-radius: 1rem;
+  border: none;
+  background: #f8f8f8;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  font-size: 8vmin;
+  font-weight: bold;
+  color: #1e1e1e;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.box:hover:not(:disabled) {
+  background: #d5e1df;
+  transform: scale(1.05);
+}
+
+.box:disabled {
+  cursor: not-allowed;
+  background: #ccc;
+  color: #555;
+}
+
+
+#reset-btn,
+#newgame-btn {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  background-color: #222;
+  color: #fff;
+  border-radius: 0.8rem;
+  border: none;
+  font-weight: bold;
+  margin: 1rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+#reset-btn:hover,
+#newgame-btn:hover {
+  background-color: #000;
+  transform: scale(1.05);
+}
+
+
+.msg-container {
+  background-color: rgba(0, 0, 0, 0.65);
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+
+.popup {
+  background: #c2b1b1;
+  color: #d481b0;
+  padding: 2rem 3rem;
+  border-radius: 1rem;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.msg {
+  font-size: 1.8rem;
+  font-weight:bold;
+  margin-bottom: 1.5rem;
+}
+
+
+.hide {
+  display: none;
+}
+
+/* Animation for popup */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.popup.win .msg {
+  color: #000000; 
+}
+.popup.draw .msg {
+  color: #ffffff;
+}
